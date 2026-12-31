@@ -2,6 +2,10 @@ const express = require("express")
 require("dotenv").config()
 const {success, error} = require("./utils/response")
 
+// Module routes
+const moduleRoutes = require('./routes/moduleRoutes');
+app.use('/module', moduleRoutes);
+
 
 const app = express()
 app.use(express.json())
