@@ -9,7 +9,7 @@ const {
   updateLog,
   deleteLog,
   reviewLog
-} = require("../controllers/logControllers.js")
+} = require("../controllers/logController.js")
 
 const { authenticate, authorize } = require("../middleware/auth.js");
 
