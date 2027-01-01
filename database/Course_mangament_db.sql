@@ -1,4 +1,4 @@
-
+Create database course_management;
 use course_management;
 create table courses(
 course_id int auto_increment primary key,
@@ -161,3 +161,51 @@ VALUES
 (8, 8, 3, '11:00:00', '11:00:00', '13:00:00', 'Online', 'ML Basics', 'Completed', 1),
 (9, 9, 5, '09:00:00', '09:00:00', '11:00:00', 'Offline', 'Network Security', 'Completed', 1),
 (10, 10, 4, '11:00:00', '11:00:00', '13:00:00', 'Online', 'Docker Introduction', 'Completed', 1);
+
+ALTER TABLE schedules
+RENAME COLUMN shcedule_id TO schedule_id;
+
+DROP TABLE teaching_logs;
+
+CREATE TABLE teaching_logs (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    schedule_id INT NOT NULL,
+    staff_id INT NOT NULL,
+    topics_covered TEXT NOT NULL,
+    actual_start_time TIME NOT NULL,
+    actual_end_time TIME NOT NULL,
+    hours_completed DECIMAL(5,2) NOT NULL,
+    remarks TEXT,
+    status ENUM('PENDING', 'APPROVED', 'REJECTED')
+        DEFAULT 'PENDING',
+    reviewed_by INT,
+    rejection_reason TEXT,
+    reviewed_at TIMESTAMP NULL,
+
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (schedule_id)
+        REFERENCES schedules(schedule_id),
+    FOREIGN KEY (staff_id)
+        REFERENCES users(user_id),
+    FOREIGN KEY (reviewed_by)
+        REFERENCES users(user_id),
+    UNIQUE KEY unique_schedule_staff (schedule_id, staff_id)
+);
+
+SELECT DISTINCT role FROM users;
+ALTER TABLE users
+MODIFY COLUMN role
+ENUM('ADMIN', 'TRAINER', 'STUDENT', 'STAFF') NOT NULL;
+
+SET SQL_SAFE_UPDATES = 0;
+UPDATE users
+SET role = 'STAFF'
+WHERE role IN ('TRAINER', 'STUDENT');
+
+ALTER TABLE users
+MODIFY COLUMN role ENUM('ADMIN', 'STAFF') NOT NULL;
+
+SET SQL_SAFE_UPDATES = 1;

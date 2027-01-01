@@ -1,5 +1,4 @@
 const mysql = require("mysql2/promise");
-
 require("dotenv").config()
 
 const db = mysql.createPool({
@@ -12,8 +11,6 @@ const db = mysql.createPool({
     waitForConnections : true,
     allowPublicKeyRetrieval: true
 });
-
-
 
 module.exports = db;
 
