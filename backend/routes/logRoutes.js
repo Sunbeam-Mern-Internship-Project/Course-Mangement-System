@@ -9,11 +9,9 @@ const {
   updateLog,
   deleteLog,
   reviewLog
-
 } = require("../controllers/logControllers.js")
 
-const authenticate = require("../middleware/authenticate.js");
-const authorize = require("../middleware/authorize.js");
+const { authenticate, authorize } = require("../middleware/auth.js");
 
 //Add Logs
 router.post("/add", authenticate, authorize("STAFF"), addLogs)
